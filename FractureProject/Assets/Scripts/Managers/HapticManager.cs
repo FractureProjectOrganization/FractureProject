@@ -63,13 +63,16 @@ public class HapticManager : MonoBehaviour
     {
         Gamepad gamepad = Gamepad.current;
 
-        if (gamepad == null) yield break;
-        
-        gamepad.SetMotorSpeeds(interactionLowFrequency, interactionHighFrequency);
-        TriggerVibrationAllControllers(ToSteamSpeed(interactionLowFrequency), ToSteamSpeed(interactionHighFrequency));
-        
+        if (gamepad == null || vibrationStrength <= 0f) yield break;
+
+        float low = interactionLowFrequency * vibrationStrength;
+        float high = interactionHighFrequency * vibrationStrength;
+
+        gamepad.SetMotorSpeeds(low, high);
+        TriggerVibrationAllControllers(ToSteamSpeed(low), ToSteamSpeed(high));
+
         yield return new WaitForSeconds(interactionRumbleDuration);
-        
+
         gamepad.PauseHaptics();
         TriggerVibrationAllControllers(0, 0);
     }
@@ -90,10 +93,19 @@ public class HapticManager : MonoBehaviour
     {
         Gamepad gamepad = Gamepad.current;
 
-        if (gamepad == null) yield break;
-        
-        gamepad.SetMotorSpeeds(pushLowFrequency, pushHighFrequency);
-        TriggerVibrationAllControllers(ToSteamSpeed(pushLowFrequency), ToSteamSpeed(pushHighFrequency));
+        if (gamepad == null || vibrationStrength <= 0f) yield break;
+
+        float low = pushLowFrequency * vibrationStrength;
+        float high = pushHighFrequency * vibrationStrength;
+
+        gamepad.SetMotorSpeeds(low, high);
+        TriggerVibrationAllControllers(ToSteamSpeed(low), ToSteamSpeed(high));
+
+        yield break;
     }
     #endregion
+    
+    [Header("Global Settings")]
+    [Range(0f, 1f)]
+    public float vibrationStrength = 1f;
 }

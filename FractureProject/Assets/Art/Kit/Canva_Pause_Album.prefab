@@ -1057,7 +1057,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseMenuPanel: {fileID: 3552190604766212837}
+  isPaused: 0
+  isSettingOpen: 0
   isMainMenu: 0
+  isBlocked: 0
 --- !u!114 &6120669534950224166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2061,8 +2064,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33e5aa664275df54da3cbe9401736252, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdaptativeTextFlag
-  textVo: Secret Mode
-  textVf: Mode Secret
+  textVo: Vibration Strength
+  textVf: Force de Vibration
 --- !u!1 &5866926971258575282 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6628378123236071240, guid: 8c7a5f01549a55f4a93a6fe3b8c12a74, type: 3}
