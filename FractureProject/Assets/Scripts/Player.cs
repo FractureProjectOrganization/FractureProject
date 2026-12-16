@@ -69,7 +69,7 @@ public class Player : MonoBehaviour
     
     void Update()
     {
-        if (locked)
+        if (locked || PauseMenu.instance.isPaused)
         {
             if (currentState == States.Walking)
                 ChangeState(States.Idle);

@@ -41,11 +41,18 @@ public class HapticManager : MonoBehaviour
     
     private void TriggerVibrationAllControllers(ushort usLeftSpeed, ushort usRightSpeed)
     {
-        InputHandle_t[] handles = new InputHandle_t[Constants.STEAM_INPUT_MAX_COUNT];
-        int count = SteamInput.GetConnectedControllers(handles);
-    
-        for (int i = 0; i < count; i++)
-            TriggerVibration(handles[i], usLeftSpeed, usRightSpeed);
+        try
+        {
+            InputHandle_t[] handles = new InputHandle_t[Constants.STEAM_INPUT_MAX_COUNT];
+            int count = SteamInput.GetConnectedControllers(handles);
+        
+            for (int i = 0; i < count; i++)
+                TriggerVibration(handles[i], usLeftSpeed, usRightSpeed);
+        }
+        catch (System.InvalidOperationException)
+        {
+            // Steamworks non initialisé : on ignore pour laisser la coroutine terminer
+        }
     }
     
     #endregion
